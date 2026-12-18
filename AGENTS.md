@@ -45,7 +45,7 @@ checks:
   within-file and cross-file anchor links resolve to real headings)
 - invisible characters such as non-breaking spaces, zero-width marks,
   and bidi controls (`scripts/check_invisible_chars.py`)
-- `claude plugin validate` on the plugin and marketplace manifests
+- `claude plugin validate` on the plugin manifest
 - YAML frontmatter and title heading validation on skill files
 - the documentation index (`uncoded sync`, which regenerates
   `.uncoded/docs.yaml` and the `uncoded-doc-navigation` skill)
@@ -66,8 +66,23 @@ The `claude plugin validate` hook requires the Claude Code CLI on
 
 ## Release protocol
 
-There is no release process. The plugin is installed directly from this
-GitHub repo's main branch.
+A release is a commit on main tagged `v<version>`, where the version is
+the one `plugins/be/.codex-plugin/plugin.json` sets. Users install be
+from the `alimanfoo` marketplace in
+[alimanfoo/marketplace](https://github.com/alimanfoo/marketplace), which
+pins each plugin to a release commit, so a change reaches users only
+when a release is pinned there.
+
+When the maintainer asks for a release:
+
+1. Tag main's head `v<version>` and publish a GitHub release with
+   generated notes, in one step on GitHub:
+   `gh release create v<version> --target main --generate-notes`.
+2. Clone `alimanfoo/marketplace` into a temporary directory, and open a
+   pull request there that sets be's `sha` in
+   `.claude-plugin/marketplace.json` to the output of
+   `git rev-parse 'v<version>^{commit}'`, run in this checkout after
+   `git fetch --tags`.
 
 When opening a PR, include a version bump in
 `plugins/be/.codex-plugin/plugin.json`, so every change merged to main
