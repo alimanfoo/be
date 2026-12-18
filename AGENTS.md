@@ -75,13 +75,14 @@ when a release is pinned there.
 
 When the maintainer asks for a release:
 
-1. Tag main's head `v<version>` and push the tag.
-2. Publish a GitHub release from the tag with generated notes:
-   `gh release create v<version> --generate-notes`.
-3. Clone `alimanfoo/marketplace` into a temporary directory, and open a
+1. Tag main's head `v<version>` and publish a GitHub release with
+   generated notes, in one step on GitHub:
+   `gh release create v<version> --target main --generate-notes`.
+2. Clone `alimanfoo/marketplace` into a temporary directory, and open a
    pull request there that sets be's `sha` in
    `.claude-plugin/marketplace.json` to the output of
-   `git rev-parse 'v<version>^{commit}'`.
+   `git rev-parse 'v<version>^{commit}'`, run in this checkout after
+   `git fetch --tags`.
 
 When opening a PR, include a version bump in
 `plugins/be/.codex-plugin/plugin.json`, so every change merged to main
