@@ -7,13 +7,13 @@ Persona skills for your coding agents.
 In Claude Code:
 
 ```text
-/plugin marketplace add alimanfoo/be
-/plugin install be@be
+/plugin marketplace add alimanfoo/marketplace
+/plugin install be@alimanfoo
 ```
 
 In Codex:
 
 ```bash
-codex plugin marketplace add alimanfoo/be
-codex plugin add be@be
+codex plugin marketplace add alimanfoo/marketplace
+codex plugin add be@alimanfoo
 ```
